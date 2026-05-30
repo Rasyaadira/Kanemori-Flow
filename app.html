@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow — Your personal habit tracking dashboard. Track, analyze, and improve your daily routines." />
+  <title>HabitFlow — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="app-page">
+  <!-- ============================================ -->
+  <!-- App Shell: Sidebar + Content                 -->
+  <!-- ============================================ -->
+  <div class="app-shell">
+    <!-- Mobile top bar -->
+    <header class="mobile-topbar">
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="mobile-topbar-title">HabitFlow</span>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- Sidebar                                       -->
+    <!-- ============================================ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="url(#logo-grad-sidebar)"/>
+            <path d="M14 24L21 31L34 18" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad-sidebar" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#58c8f5"/><stop offset="1" stop-color="#0969a2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="sidebar-brand">HabitFlow</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="habits" id="nav-habits">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Habits</span>
+        </button>
+        <button class="nav-item" data-page="statistics" id="nav-statistics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
+          </svg>
+          <span>Statistics</span>
+        </button>
+        <button class="nav-item" data-page="settings" id="nav-settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar footer: user info + logout -->
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-details">
+            <span class="user-name" id="user-name">User</span>
+            <span class="user-email" id="user-email">user@email.com</span>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn-logout" title="Logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ============================================ -->
+    <!-- Main Content Area                             -->
+    <!-- ============================================ -->
+    <main class="main-content">
+      <!-- ========== Dashboard Page ========== -->
+      <section class="page active" id="page-dashboard">
+        <!-- Month Navigation Header -->
+        <div class="page-header">
+          <div class="month-nav">
+            <button id="prev-month" class="btn-icon" title="Previous month">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15,18 9,12 15,6"/>
+              </svg>
+            </button>
+            <h1 id="month-header" class="month-title">Mei 2026</h1>
+            <button id="next-month" class="btn-icon" title="Next month">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9,6 15,12 9,18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Habit Grid -->
+        <div class="grid-wrapper">
+          <div id="habit-grid" class="habit-grid">
+            <div class="loading-state">Loading habits...</div>
+          </div>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="heatmap-section">
+          <h2 class="section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/>
+            </svg>
+            Activity Heatmap
+          </h2>
+          <div id="heatmap" class="heatmap-container">
+            <div class="loading-state">Loading heatmap...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Habits Management Page ========== -->
+      <section class="page" id="page-habits">
+        <div class="page-header">
+          <h1 class="page-title">Manage Habits</h1>
+        </div>
+        <div id="habits-manager" class="habits-manager">
+          <div class="loading-state">Loading habits...</div>
+        </div>
+      </section>
+
+      <!-- ========== Statistics Page ========== -->
+      <section class="page" id="page-statistics">
+        <div class="page-header">
+          <h1 class="page-title">Statistics</h1>
+          <button id="export-csv" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="stats-grid">
+          <div id="stat-streak"></div>
+          <div id="stat-perfect"></div>
+          <div id="stat-success"></div>
+          <div id="stat-weekly"></div>
+        </div>
+      </section>
+
+      <!-- ========== Settings Page ========== -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <h1 class="page-title">Settings</h1>
+        </div>
+        <div class="settings-content">
+          <div class="settings-card">
+            <h3>Account</h3>
+            <div class="settings-row">
+              <span class="settings-label">Email</span>
+              <span class="settings-value" id="settings-email">—</span>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">User ID</span>
+              <span class="settings-value settings-mono" id="settings-uid">—</span>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>Data</h3>
+            <div class="settings-row">
+              <span class="settings-label">Reset all habits and logs</span>
+              <button id="btn-reset-data" class="btn btn-danger btn-sm">Reset Data</button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>About</h3>
+            <p class="settings-about">
+              <strong>HabitFlow</strong> — Personal habit tracker built with vanilla JS & Supabase.<br/>
+              Version 1.0.0
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- Toast Notification Container                  -->
+  <!-- ============================================ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ============================================ -->
+  <!-- Scripts                                       -->
+  <!-- ============================================ -->
+  <script type="module">
+    import { supabase, getCurrentUser } from './supabase.js';
+    import { requireAuth, logout, seedDefaultHabits, onAuthStateChange } from './auth.js';
+    import { initDashboard } from './dashboard.js';
+    import { initStats } from './stats.js';
+    import { fetchHabits, groupBySession, createHabit, updateHabit, deleteHabit } from './habits.js';
+
+    // ============================================
+    // Auth Guard — redirect if not logged in
+    // ============================================
+    const user = await requireAuth();
+    if (!user) throw new Error('Not authenticated');
+
+    // Seed default habits for new users
+    await seedDefaultHabits(user.id);
+
+    // ============================================
+    // Populate User Info in Sidebar
+    // ============================================
+    const email = user.email || '';
+    const name = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
+    document.getElementById('user-name').textContent = name;
+    document.getElementById('user-email').textContent = email;
+    document.getElementById('user-avatar').textContent = (name[0] || 'U').toUpperCase();
+    document.getElementById('settings-email').textContent = email;
+    document.getElementById('settings-uid').textContent = user.id;
+
+    // ============================================
+    // Sidebar Navigation
+    // ============================================
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function navigateTo(pageName) {
+      // Update active nav item
+      navItems.forEach((item) => {
+        item.classList.toggle('active', item.dataset.page === pageName);
+      });
+      // Show/hide pages
+      pages.forEach((page) => {
+        page.classList.toggle('active', page.id === `page-${pageName}`);
+      });
+      // Close mobile sidebar
+      sidebar.classList.remove('open');
+      overlay.classList.remove('visible');
+
+      // Initialize page-specific content
+      if (pageName === 'dashboard') {
+        initDashboard(user);
+      } else if (pageName === 'statistics') {
+        initStats(user);
+      } else if (pageName === 'habits') {
+        renderHabitsManager();
+      }
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => navigateTo(item.dataset.page));
+    });
+
+    // Mobile sidebar toggle
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('visible');
+    });
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('visible');
+    });
+
+    // ============================================
+    // Logout
+    // ============================================
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      if (confirm('Are you sure you want to logout?')) {
+        await logout();
+      }
+    });
+
+    // ============================================
+    // Initialize Dashboard on Load
+    // ============================================
+    await initDashboard(user);
+
+    // ============================================
+    // Habits Management Page
+    // ============================================
+    const SESSION_LABELS = {
+      pagi: '🌅 Pagi',
+      siang: '☀️ Siang/Sore',
+      malam: '🌙 Malam',
+    };
+
+    async function renderHabitsManager() {
+      const container = document.getElementById('habits-manager');
+      const habits = await fetchHabits(user.id);
+      const grouped = groupBySession(habits);
+
+      let html = '';
+
+      for (const session of ['pagi', 'siang', 'malam']) {
+        const sessionHabits = grouped[session];
+
+        html += `
+          <div class="habit-session-group">
+            <div class="habit-session-header">
+              <h2>${SESSION_LABELS[session]}</h2>
+              <button class="btn btn-sm btn-add" data-session="${session}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Add Habit
+              </button>
+            </div>
+            <div class="habit-list" id="habit-list-${session}">
+        `;
+
+        if (sessionHabits.length === 0) {
+          html += '<div class="habit-empty">No habits in this session yet.</div>';
+        }
+
+        for (const habit of sessionHabits) {
+          html += renderHabitRow(habit);
+        }
+
+        html += `
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // Attach event listeners
+      // Add buttons
+      container.querySelectorAll('.btn-add').forEach((btn) => {
+        btn.addEventListener('click', () => handleAddHabit(btn.dataset.session));
+      });
+
+      // Edit buttons
+      container.querySelectorAll('.btn-edit-habit').forEach((btn) => {
+        btn.addEventListener('click', () => handleEditHabit(btn.dataset.id));
+      });
+
+      // Delete buttons
+      container.querySelectorAll('.btn-delete-habit').forEach((btn) => {
+        btn.addEventListener('click', () => handleDeleteHabit(btn.dataset.id));
+      });
+
+      // Save buttons (for inline edit)
+      container.querySelectorAll('.btn-save-habit').forEach((btn) => {
+        btn.addEventListener('click', () => handleSaveHabit(btn.dataset.id));
+      });
+
+      // Cancel buttons
+      container.querySelectorAll('.btn-cancel-habit').forEach((btn) => {
+        btn.addEventListener('click', () => renderHabitsManager());
+      });
+    }
+
+    function renderHabitRow(habit) {
+      return `
+        <div class="habit-row" id="habit-row-${habit.id}">
+          <div class="habit-row-info">
+            <span class="habit-row-name">${escapeHtml(habit.name)}</span>
+            ${habit.target > 1 ? `<span class="habit-row-target">Target: ${habit.target}</span>` : ''}
+          </div>
+          <div class="habit-row-actions">
+            <button class="btn-icon-sm btn-edit-habit" data-id="${habit.id}" title="Edit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+            <button class="btn-icon-sm btn-delete-habit" data-id="${habit.id}" title="Delete">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleAddHabit(session) {
+      const list = document.getElementById(`habit-list-${session}`);
+      // Remove empty message if present
+      const emptyMsg = list.querySelector('.habit-empty');
+      if (emptyMsg) emptyMsg.remove();
+
+      // Insert inline form
+      const formHtml = `
+        <div class="habit-row habit-row-edit" id="new-habit-form-${session}">
+          <div class="habit-edit-fields">
+            <input type="text" class="input-sm" id="new-habit-name-${session}" placeholder="Habit name" autofocus />
+            <input type="number" class="input-sm input-target" id="new-habit-target-${session}" placeholder="Target (default 1)" min="1" value="1" />
+          </div>
+          <div class="habit-row-actions">
+            <button class="btn btn-sm btn-primary btn-save-new" data-session="${session}">Save</button>
+            <button class="btn btn-sm btn-ghost btn-cancel-new" data-session="${session}">Cancel</button>
+          </div>
+        </div>
+      `;
+      list.insertAdjacentHTML('beforeend', formHtml);
+
+      // Focus the name input
+      document.getElementById(`new-habit-name-${session}`).focus();
+
+      // Attach listeners to new buttons
+      list.querySelector('.btn-save-new').addEventListener('click', async () => {
+        const name = document.getElementById(`new-habit-name-${session}`).value.trim();
+        const target = parseInt(document.getElementById(`new-habit-target-${session}`).value, 10) || 1;
+        if (!name) {
+          showToast('Please enter a habit name', 'error');
+          return;
+        }
+        try {
+          await createHabit(user.id, name, session, target);
+          showToast('Habit created!', 'success');
+          renderHabitsManager();
+        } catch (err) {
+          showToast('Failed to create habit', 'error');
+        }
+      });
+
+      list.querySelector('.btn-cancel-new').addEventListener('click', () => {
+        renderHabitsManager();
+      });
+    }
+
+    async function handleEditHabit(habitId) {
+      const row = document.getElementById(`habit-row-${habitId}`);
+      const habits = await fetchHabits(user.id);
+      const habit = habits.find((h) => h.id === habitId);
+      if (!habit || !row) return;
+
+      row.innerHTML = `
+        <div class="habit-edit-fields">
+          <input type="text" class="input-sm" id="edit-name-${habitId}" value="${escapeHtml(habit.name)}" />
+          <input type="number" class="input-sm input-target" id="edit-target-${habitId}" value="${habit.target}" min="1" />
+        </div>
+        <div class="habit-row-actions">
+          <button class="btn btn-sm btn-primary btn-save-habit" data-id="${habitId}">Save</button>
+          <button class="btn btn-sm btn-ghost btn-cancel-habit" data-id="${habitId}">Cancel</button>
+        </div>
+      `;
+      row.classList.add('habit-row-edit');
+
+      document.getElementById(`edit-name-${habitId}`).focus();
+
+      row.querySelector('.btn-save-habit').addEventListener('click', async () => {
+        const newName = document.getElementById(`edit-name-${habitId}`).value.trim();
+        const newTarget = parseInt(document.getElementById(`edit-target-${habitId}`).value, 10) || 1;
+        if (!newName) {
+          showToast('Habit name cannot be empty', 'error');
+          return;
+        }
+        try {
+          await updateHabit(habitId, { name: newName, target: newTarget });
+          showToast('Habit updated!', 'success');
+          renderHabitsManager();
+        } catch (err) {
+          showToast('Failed to update habit', 'error');
+        }
+      });
+
+      row.querySelector('.btn-cancel-habit').addEventListener('click', () => {
+        renderHabitsManager();
+      });
+    }
+
+    async function handleDeleteHabit(habitId) {
+      if (!confirm('Delete this habit? This will also remove all its logs.')) return;
+      try {
+        await deleteHabit(habitId);
+        showToast('Habit deleted', 'success');
+        renderHabitsManager();
+      } catch (err) {
+        showToast('Failed to delete habit', 'error');
+      }
+    }
+
+    // ============================================
+    // Settings: Reset Data
+    // ============================================
+    document.getElementById('btn-reset-data')?.addEventListener('click', async () => {
+      if (!confirm('⚠️ This will permanently delete ALL your habits and logs. Continue?')) return;
+      if (!confirm('Are you really sure? This cannot be undone!')) return;
+
+      try {
+        // Delete all logs first (foreign key), then habits
+        await supabase.from('habit_logs').delete().eq('user_id', user.id);
+        await supabase.from('habits').delete().eq('user_id', user.id);
+        showToast('All data has been reset', 'success');
+        navigateTo('dashboard');
+      } catch (err) {
+        showToast('Failed to reset data', 'error');
+      }
+    });
+
+    // ============================================
+    // Toast Notifications
+    // ============================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      // Animate in
+      requestAnimationFrame(() => toast.classList.add('visible'));
+
+      // Auto-remove after 3 seconds
+      setTimeout(() => {
+        toast.classList.remove('visible');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ============================================
+    // Utility
+    // ============================================
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
